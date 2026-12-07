@@ -1,16 +1,16 @@
+# MAZORA RUN — Indie Pixel Art Maze
 
-## Como Publicar no GitHub Pages
+Jogue agora: **[https://allyxzs.github.io/mazora-run/](https://allyxzs.github.io/mazora-run/)**
 
-1. Extraia os arquivos na raiz do repositório `mazora-run` (`index.html`, `README.md`, `.gitignore`, `LICENSE`).
-2. Faça commit e push na branch `main`:
+![Demo da gameplay de Mazora Run](assets/demo.gif)
 
-   ```bash
-   git add .
-   git commit -m "Fix viewport canvas sizing v1.1"
-   git push origin main
-   ```
+Labirinto pixel art com 20 fases em 5 biomas, validadas por auditoria BFS, com a protagonista Mazora em sprites originais.
 
-3. Acesse [https://allyxzs.github.io/mazora-run/](https://allyxzs.github.io/mazora-run/) (pressione `Ctrl + Shift + R` para limpar o cache).
+## Gameplay
+
+| Menu | Fase | Vitória | Loja |
+| --- | --- | --- | --- |
+| ![Menu inicial com o retrato da Mazora](assets/print-menu.png) | ![Mazora no labirinto da fase 1](assets/print-gameplay.png) | ![Tela de vitória com a expressão feliz da Mazora](assets/print-vitoria.png) | ![Loja de personagens com o mini-sprite da Mazora Clássica](assets/print-loja.png) |
 
 ## Funcionalidades
 
