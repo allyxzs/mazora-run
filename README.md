@@ -12,10 +12,15 @@ Labirinto pixel art com 20 fases em 5 biomas, validadas por auditoria BFS, com a
 | --- | --- | --- | --- |
 | ![Menu inicial com o retrato da Anny](assets/print-menu.png) | ![Anny no labirinto da fase 1](assets/print-gameplay.png) | ![Tela de vitória com a expressão feliz da Anny](assets/print-vitoria.png) | ![Loja de personagens com o mini-sprite da Anny Clássica](assets/print-loja.png) |
 
+![Seleção de fases com o melhor tempo da fase 1](assets/print-fases.png)
+
+*Seleção de fases — o melhor tempo de cada fase fica salvo no card.*
+
 ## Funcionalidades
 
 - **20 Fases em 5 Biomas:** Ruínas Antigas, Cavernas de Cristais, Templo Esquecido, Fortaleza Sombria e Labirinto Tecnológico.
 - **Auditoria BFS Integrada (`MazeAuditorBFS`):** Todas as 20 fases são validadas sobre o grafo real `(x, y, hasKey)`, incluindo rota visual (`H`) e Bot Auto-Play (`B`).
+- **Melhor tempo por fase ⏱:** cronômetro ao vivo no HUD (pausa junto com o jogo), recorde salvo por fase e exibido na tela de vitória (🏆 Novo recorde!) e na seleção de fases. O Bot Auto-Play não grava recorde — só contam as vitórias jogadas por você.
 - **Controles:** Setas / `WASD` no PC, gestos de deslizar (Swipe contínuo) no celular e D-Pad opcional nas Configurações.
 - **Zero Dependências:** Funciona diretamente no navegador e no GitHub Pages sem build.
 
