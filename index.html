@@ -134,6 +134,7 @@
       <div class="pill" id="hud-lvl">F1</div>
       <div class="pill" style="color:var(--gold)">🪙 <span id="hud-coins">0</span></div>
       <div class="pill" style="color:var(--purple)">💎 <span id="hud-crystals">0/3</span></div>
+      <div class="pill" style="color:var(--cyan)">⏱ <span id="hud-time-v">0.0s</span></div>
       <div class="pill" id="hud-key" style="display:none;color:var(--cyan)">🔑</div>
       <div class="pill" id="hud-shield" style="display:none;color:#4dff91">🛡️</div>
     </div>
@@ -300,7 +301,7 @@
   const Storage = (() => {
     const KEY = 'mazora_run_save_v4';
     const def = {
-      unlocked: 1, coins: 0, crystals: 0, stars: {}, bestMoves: {},
+      unlocked: 1, coins: 0, crystals: 0, stars: {}, bestMoves: {}, bestTimes: {},
       ownedSkins: ['classic'], skin: 'classic',
       settings: { music: true, sfx: true, dpad: false, vib: true }
     };
@@ -481,6 +482,7 @@
     combo: 0,
     comboTimer: 0,
     time: 0,
+    levelTime: 0,
     graceTimer: 0.9,
     shake: 0,
     squashX: 1, squashY: 1,
@@ -546,6 +548,7 @@
     state.coins = 0;
     state.crystals = 0;
     state.moves = 0;
+    state.levelTime = 0;
     state.combo = 0;
     state.comboTimer = 0;
     state.graceTimer = 0.9;
@@ -633,6 +636,7 @@
   function triggerWin() {
     state.mode = 'win';
     state.moving = false;
+    const wasBot = state.botActive;
     state.botActive = false;
     AudioEngine.win();
     vib([30, 40, 50]);
@@ -644,12 +648,16 @@
     if (!saveData.bestMoves[lvl.id] || state.moves < saveData.bestMoves[lvl.id]) {
       saveData.bestMoves[lvl.id] = state.moves;
     }
+    if (!saveData.bestTimes) saveData.bestTimes = {};
+    const prevBest = saveData.bestTimes[lvl.id];
+    const isRecord = !wasBot && (!prevBest || state.levelTime < prevBest);
+    if (isRecord) saveData.bestTimes[lvl.id] = +state.levelTime.toFixed(1);
     if (lvl.id >= saveData.unlocked && lvl.id < LEVELS.length) {
       saveData.unlocked = lvl.id + 1;
     }
     Storage.save(saveData);
     document.getElementById('win-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
-    document.getElementById('win-stats').textContent = `Fase ${lvl.id} • ${state.moves} movs • +${state.coins}🪙 +${state.crystals}💎`;
+    document.getElementById('win-stats').textContent = `Fase ${lvl.id} • ${state.moves} movs • ⏱ ${fmtTime(state.levelTime)}${isRecord ? ' • 🏆 Novo recorde!' : (saveData.bestTimes[lvl.id] ? ` • recorde: ${fmtTime(saveData.bestTimes[lvl.id])}` : '')} • +${state.coins}🪙 +${state.crystals}💎`;
     document.getElementById('w-next').style.display = state.levelIdx < LEVELS.length - 1 ? 'block' : 'none';
     showOverlay('screen-win');
   }
@@ -704,6 +712,11 @@
 
   function update(dt) {
     state.time += dt;
+    if (state.mode === 'play') {
+      state.levelTime += dt;
+      const tv = document.getElementById('hud-time-v');
+      if (tv) tv.textContent = fmtTime(state.levelTime);
+    }
     if (state.graceTimer > 0) state.graceTimer -= dt;
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt);
     if (state.comboTimer > 0) { state.comboTimer -= dt; if (state.comboTimer <= 0) state.combo = 0; }
@@ -1058,8 +1071,16 @@
     hideAllOverlays();
     document.getElementById(id).classList.remove('hidden');
   }
+  function fmtTime(s) {
+    if (s < 60) return s.toFixed(1) + 's';
+    const m = Math.floor(s / 60);
+    return m + ':' + (s % 60).toFixed(1).padStart(4, '0');
+  }
+
   function updateHUD() {
     const lvl = LEVELS[state.levelIdx];
+    const tv = document.getElementById('hud-time-v');
+    if (tv) tv.textContent = fmtTime(state.levelTime);
     document.getElementById('hud-lvl').textContent = `F${lvl.id}`;
     document.getElementById('hud-coins').textContent = state.coins;
     document.getElementById('hud-crystals').textContent = `${state.crystals}/3`;
@@ -1083,7 +1104,8 @@
       const st = saveData.stars[l.id] || 0;
       const card = document.createElement('div');
       card.className = `lvl-card ${unlocked ? '' : 'locked'} ${st > 0 ? 'done' : ''}`;
-      card.innerHTML = `<div style="font-weight:800;font-size:15px">${unlocked ? l.id : '🔒'}</div><div style="font-size:10px;color:var(--gold)">${'⭐'.repeat(st)}</div>`;
+      const bt = saveData.bestTimes && saveData.bestTimes[l.id];
+      card.innerHTML = `<div style="font-weight:800;font-size:15px">${unlocked ? l.id : '🔒'}</div><div style="font-size:10px;color:var(--gold)">${'⭐'.repeat(st)}</div>${bt ? `<div style="font-size:10px;color:var(--cyan)">⏱ ${fmtTime(bt)}</div>` : ''}`;
       if (unlocked) card.onclick = () => loadLevel(i);
       g.appendChild(card);
     });
