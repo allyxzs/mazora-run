@@ -4,7 +4,7 @@ Jogue agora: **[https://allyxzs.github.io/mazora-run/](https://allyxzs.github.io
 
 ![Demo da gameplay de Mazora Run](assets/demo.gif)
 
-Labirinto pixel art com 20 fases em 5 biomas, validadas por auditoria BFS, com a protagonista Anny em sprites originais.
+Labirinto pixel art com 30 fases em 7 biomas, validadas por auditoria BFS, com a protagonista Anny em sprites originais.
 
 ## Gameplay
 
@@ -16,9 +16,25 @@ Labirinto pixel art com 20 fases em 5 biomas, validadas por auditoria BFS, com a
 
 *Seleção de fases — o melhor tempo de cada fase fica salvo no card.*
 
+## Mundo 2 — Além do Abismo 🌿✨
+
+Depois do Abismo de Mazora (fase 20), a Anny atravessa o pântano e sobe até o Jardim Celeste. São **10 fases novas (21–30) em 2 biomas novos**, com zigue-zagues mais longos, portas com chave, pisos que desmancham, espinhos, lasers, serras e pedras como paradas.
+
+| Pântano Venenoso — fase 21 | Jardim Celeste — fase 30 |
+| --- | --- |
+| ![Anny no Pântano Venenoso, fase 21](assets/print-gameplay.png) | ![Anny no Jardim Celeste, fase 30, com a chave do portal](assets/print-celeste-f30.png) |
+
+- **Pântano Venenoso (fases 21–25):** Margem do Pântano, Bolhas Venenosas (espinhos), Chave do Brejo (porta com chave), Trilha que Desmancha (pisos `F`) e Coração do Pântano (tudo junto).
+- **Jardim Celeste (fases 26–30):** Escadaria das Estrelas (lasers), Espelhos da Aurora (pedras), Serra Celeste (serras), Guardião do Portal e o final **Portal da Aurora**.
+- **Final:** ao vencer a fase 30, a tela mostra **✨ VOCÊ ZEROU O MAZORA RUN! ✨**.
+
+![Tela de vitória ao zerar o jogo na fase 30](assets/print-vitoria-zerou.png)
+
+*Quem já tinha zerado as 20 fases originais abre a fase 21 automaticamente — é só abrir a seleção de fases.*
+
 ## Funcionalidades
 
-- **20 Fases em 5 Biomas:** Ruínas Antigas, Cavernas de Cristais, Templo Esquecido, Fortaleza Sombria e Labirinto Tecnológico.
+- **30 Fases em 7 Biomas:** Ruínas Antigas, Cavernas de Cristais, Templo Esquecido, Fortaleza Sombria, Labirinto Tecnológico, Pântano Venenoso e Jardim Celeste.
 - **Auditoria BFS Integrada (`MazeAuditorBFS`):** Todas as 20 fases são validadas sobre o grafo real `(x, y, hasKey)`, incluindo rota visual (`H`) e Bot Auto-Play (`B`).
 - **Melhor tempo por fase ⏱:** cronômetro ao vivo no HUD (pausa junto com o jogo), recorde salvo por fase e exibido na tela de vitória (🏆 Novo recorde!) e na seleção de fases. O Bot Auto-Play não grava recorde — só contam as vitórias jogadas por você.
 - **Controles:** Setas / `WASD` no PC, gestos de deslizar (Swipe contínuo) no celular e D-Pad opcional nas Configurações.
