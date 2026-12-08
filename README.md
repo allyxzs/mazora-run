@@ -4,13 +4,13 @@ Jogue agora: **[https://allyxzs.github.io/mazora-run/](https://allyxzs.github.io
 
 ![Demo da gameplay de Mazora Run](assets/demo.gif)
 
-Labirinto pixel art com 20 fases em 5 biomas, validadas por auditoria BFS, com a protagonista Mazora em sprites originais.
+Labirinto pixel art com 20 fases em 5 biomas, validadas por auditoria BFS, com a protagonista Anny em sprites originais.
 
 ## Gameplay
 
 | Menu | Fase | Vitória | Loja |
 | --- | --- | --- | --- |
-| ![Menu inicial com o retrato da Mazora](assets/print-menu.png) | ![Mazora no labirinto da fase 1](assets/print-gameplay.png) | ![Tela de vitória com a expressão feliz da Mazora](assets/print-vitoria.png) | ![Loja de personagens com o mini-sprite da Mazora Clássica](assets/print-loja.png) |
+| ![Menu inicial com o retrato da Anny](assets/print-menu.png) | ![Anny no labirinto da fase 1](assets/print-gameplay.png) | ![Tela de vitória com a expressão feliz da Anny](assets/print-vitoria.png) | ![Loja de personagens com o mini-sprite da Anny Clássica](assets/print-loja.png) |
 
 ## Funcionalidades
 
@@ -21,11 +21,11 @@ Labirinto pixel art com 20 fases em 5 biomas, validadas por auditoria BFS, com a
 
 ## Protagonista com Sprites Originais
 
-A Mazora agora é desenhada com os sprites originais da personagem, embutidos no próprio `index.html` (atlas único em base64 — o jogo continua sendo um único arquivo, sem dependências):
+A Anny agora é desenhada com os sprites originais da personagem, embutidos no próprio `index.html` (atlas único em base64 — o jogo continua sendo um único arquivo, sem dependências):
 
 - **4 direções:** frente, perfil direito, costas e perfil esquerdo — ela vira para o lado que anda.
 - **Animação de corrida:** 4 frames de corrida + frame de dash com linhas de velocidade no início de cada movimento.
-- **Expressões:** retrato da Mazora no menu inicial, expressão feliz na tela de vitória e expressão surpresa na tela de derrota.
-- **Loja:** a skin **Mazora Clássica** exibe o sprite original; as outras skins continuam com o desenho procedural colorido de antes.
+- **Expressões:** retrato da Anny no menu inicial, expressão feliz na tela de vitória e expressão surpresa na tela de derrota.
+- **Loja:** a skin **Anny Clássica** exibe o sprite original; as outras skins continuam com o desenho procedural colorido de antes.
 
-Paleta da personagem: `#332137` (cabelo) • `#99293f` (laço e mecha) • `#815667` (manto) • `#eaa886` (pele) • `#edd8c3` (detalhes claros).
+Paleta da personagem (limpeza v2: fragmentos brancos removidos do contorno e da corrida, sem alterar a arte): `#332137` (cabelo) • `#99293f` (laço e mecha) • `#815667` (manto) • `#eaa886` (pele) • `#edd8c3` (detalhes claros).
